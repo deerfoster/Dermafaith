@@ -7,7 +7,7 @@ class DermafaithAppBar extends StatelessWidget implements PreferredSizeWidget{
   Widget build(BuildContext context){
     return AppBar(
         backgroundColor: DermafaithColorsApp.color4,
-        elevation: 0,
+        elevation: 1.5,
         shadowColor: DermafaithColorsApp.shadowAppBarColor,
         shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.vertical(

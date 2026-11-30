@@ -1,4 +1,5 @@
 import 'package:dermafaith_app/screens/homescreen.dart';
+import 'package:dermafaith_app/screens/navigationScreen.dart';
 import 'package:flutter/material.dart';
 
 void main() {
@@ -16,8 +17,9 @@ class MyApp extends StatelessWidget {
       
       theme: ThemeData(
         useMaterial3: true,
+        fontFamily: 'Amarna.ttf'
       ),
-      home: const DermafaithHome(), 
+      home: const DermafaithNavigationBar(),
     );
 
   }
