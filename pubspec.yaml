@@ -54,6 +54,10 @@ dev_dependencies:
 flutter:
   assets:
   - assets/images/
+  fonts:
+    - family: Amarna.ttf
+      fonts:
+        - asset: assets/fonts/Amarna.ttf
 
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in

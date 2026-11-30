@@ -11,11 +11,5 @@ abstract class DermafaithColorsApp(){
   static final ThemeData dermaFaithColors = ThemeData(
     fontFamily: 'Amarna.ttf',
     scaffoldBackgroundColor: dashboardColor,
-    colorScheme: ColorScheme.fromSeed(
-      seedColor: dashboardColor,
-      primary: color4,
-      secondary: color3,
-      surface: color2
-      )
     );
 }
