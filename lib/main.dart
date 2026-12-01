@@ -1,6 +1,4 @@
-import 'package:dermafaith_app/screens/homescreen.dart';
-import 'package:dermafaith_app/screens/navigationScreen.dart';
-import 'package:flutter/material.dart';
+import 'package:dermafaith_app/exports/app_exports.dart';
 
 void main() {
   runApp(const MyApp());

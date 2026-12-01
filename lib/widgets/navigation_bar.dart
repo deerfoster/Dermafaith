@@ -22,8 +22,7 @@ class DermafaithBttnNav extends StatelessWidget {
           boxShadow: [
             BoxShadow(
               color: DermafaithColorsApp.shadowAppBarColor,
-              blurRadius: 2,
-              offset: const Offset(0, 5),
+              offset: const Offset(0, 2),
             ),
           ],
         ),

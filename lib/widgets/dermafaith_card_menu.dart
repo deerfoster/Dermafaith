@@ -2,16 +2,16 @@ import 'package:dermafaith_app/exports/app_exports.dart';
 
 class DermafaithBtton extends StatelessWidget {
 
-  final Widget? derma_icon;
-  final String? derma_label;
+  final Widget? dermaIcon;
+  final String? dermaLabel;
   final VoidCallback onTap;
   final double? width;
   final double? height;
 
   const DermafaithBtton({
     super.key,
-    this.derma_icon,
-    this.derma_label,
+    this.dermaIcon,
+    this.dermaLabel,
     required this.onTap,
     this.width = 50.0,
     this.height = 50.0,
@@ -35,10 +35,10 @@ class DermafaithBtton extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  if (derma_icon != null) derma_icon!, 
+                  ?dermaIcon, 
                   const SizedBox(height: 8.0),
                   Text(
-                    derma_label ?? '',
+                    dermaLabel ?? '',
                     textAlign: TextAlign.center, 
                     style: const TextStyle(
                       fontFamily: 'Amarna.ttf', 
