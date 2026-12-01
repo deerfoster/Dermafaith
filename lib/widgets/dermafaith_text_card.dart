@@ -2,16 +2,16 @@ import 'package:dermafaith_app/exports/app_exports.dart';
 
 class DermafaithCardAssetText extends StatelessWidget {
 
-  final String? derma_label;
-  final String? derma_text;
-  final String? derma_btton;
+  final String? dermaLabel;
+  final String? dermaText;
+  final String? dermaBtton;
   final VoidCallback? onTap;
 
   const DermafaithCardAssetText({
     super.key,
-    this.derma_label,
-    this.derma_text,
-    this.derma_btton,
+    this.dermaLabel,
+    this.dermaText,
+    this.dermaBtton,
     this.onTap,
   });
 
@@ -23,7 +23,7 @@ class DermafaithCardAssetText extends StatelessWidget {
       children: [
         Padding(padding: 
         EdgeInsets.only(left: 15.0, bottom: 5.0),
-        child: Text(derma_label ?? '', 
+        child: Text(dermaLabel ?? '', 
         style: TextStyle(
           color: DermafaithColorsApp.color2, 
           fontFamily: 'Amarna.ttf', 
@@ -44,7 +44,7 @@ class DermafaithCardAssetText extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                derma_text ?? '',
+                dermaText ?? '',
                 softWrap: true,
                 textAlign: TextAlign.center,
                 style: 
@@ -73,7 +73,7 @@ class DermafaithCardAssetText extends StatelessWidget {
                         const SizedBox(width: 8.0),
                          Flexible(
                            child: Text(
-                            derma_btton ?? '', 
+                            dermaBtton ?? '', 
                             style: TextStyle(
                               fontWeight: FontWeight.normal,
                               fontSize: 15.0,

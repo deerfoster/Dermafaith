@@ -2,19 +2,19 @@ import 'package:dermafaith_app/exports/app_exports.dart';
 
 class DermafaithCardAsset extends StatelessWidget {
 
-  final String? derma_image;
-  final String? derma_title;
-  final String? derma_btton;
-  final String? derma_label;
+  final String? dermaImage;
+  final String? dermaTitle;
+  final String? dermaBtton;
+  final String? dermaLabel;
   final double? width;
   final double? height;
 
   const DermafaithCardAsset({
     super.key,
-    this.derma_image,
-    this.derma_title,
-    this.derma_btton,
-    this.derma_label,
+    this.dermaImage,
+    this.dermaTitle,
+    this.dermaBtton,
+    this.dermaLabel,
     this.width = 350,
     this.height = 250,
   });
@@ -27,7 +27,7 @@ class DermafaithCardAsset extends StatelessWidget {
       children: [
         Padding(padding: 
         EdgeInsets.only(left: 15.0, bottom: 5.0),
-        child: Text(derma_label ?? '', 
+        child: Text(dermaLabel ?? '', 
         style: TextStyle(
           color: DermafaithColorsApp.color2, 
           fontFamily: 'Amarna.ttf', 
@@ -54,7 +54,7 @@ class DermafaithCardAsset extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Text(derma_title ?? '', 
+                            Text(dermaTitle ?? '', 
                             style: 
                             TextStyle(
                               fontWeight: FontWeight.normal,
@@ -74,7 +74,7 @@ class DermafaithCardAsset extends StatelessWidget {
                                     strokeColor: DermafaithColorsApp.color3,
                                     ),
                                   ),
-                                  Text(derma_btton ?? 'Start routine', 
+                                  Text(dermaBtton ?? 'Start routine', 
                                   style: 
                                   TextStyle(
                                     fontWeight: FontWeight.normal,
@@ -95,7 +95,7 @@ class DermafaithCardAsset extends StatelessWidget {
                             bottomRight: Radius.circular(15.0)
                           ),
                           child: Image.asset(
-                            derma_image ?? '', 
+                            dermaImage ?? '', 
                             width: 120.0, 
                             fit: BoxFit.cover
                           ),
