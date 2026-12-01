@@ -13,7 +13,7 @@ class _DermafaithNavigationBarState extends State<DermafaithNavigationBar> {
   final List<Widget> _pages = [
     const DermafaithHome(), 
     const Center(child: Text('Favorites Screen')),
-    const Center(child: Text('Routine Screen')),
+    const DermafaithRoutines(),
     const Center(child: Text('Profile Screen')),
   ];
 
@@ -21,13 +21,11 @@ class _DermafaithNavigationBarState extends State<DermafaithNavigationBar> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: DermafaithColorsApp.dashboardColor,
-      extendBody: true,
-      appBar: DermafaithAppBar(), 
+      extendBody: true, 
       body: IndexedStack(
         index: _selectedIndex,
         children: _pages,
       ),
-
       bottomNavigationBar: DermafaithBttnNav(
         selectedIndex: _selectedIndex,
         onItemSelected: (index) {
