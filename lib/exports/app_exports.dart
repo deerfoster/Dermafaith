@@ -15,3 +15,4 @@ export 'package:dermafaith_app/widgets/dermafaith_card_image.dart';
 export 'package:dermafaith_app/widgets/dermafaith_card_menu.dart';
 export 'package:dermafaith_app/widgets/dermafaith_text_card.dart';
 export 'package:dermafaith_app/widgets/navigation_bar.dart';
+export 'package:dermafaith_app/widgets/routine_calendar.dart';
