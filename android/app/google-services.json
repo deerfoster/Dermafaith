@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "458324395200",
+    "project_id": "dermafaith",
+    "storage_bucket": "dermafaith.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:458324395200:android:bb935da76b0df27494d925",
+        "android_client_info": {
+          "package_name": "com.example.dermafaith_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCmidUo9Dinc3c7YwKJRfZ19eI6iKqIaTI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
