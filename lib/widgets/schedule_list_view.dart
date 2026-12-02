@@ -54,11 +54,12 @@ class DermafaithSchedule extends StatelessWidget {
 
         return Card(
           color: DermafaithColorsApp.color2,
-          margin: const EdgeInsets.symmetric(vertical: 15.0),
+          margin: const EdgeInsets.symmetric(vertical: 10.0),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(15.0)
           ),
           child: ListTile(
+            enabled: false,
             selected: isSelected,
             onTap: () => onDaySelected(day),
             title: Padding(
