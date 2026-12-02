@@ -38,7 +38,7 @@ class _DermafaithRoutinesState extends State<DermafaithRoutines>{
                   alignment: Alignment.centerLeft,
                   child: Text('Routines', style: TextStyle(fontSize: 25.0, fontWeight: FontWeight.bold)),
                 ),
-                SizedBox(height: 15.0),
+                SizedBox(height: 5.0),
                 DermafaithGridviewCalendar(
                   focusedMonth: _focusedMonth, 
                   selectedDay: _selectedDay, 
@@ -54,6 +54,17 @@ class _DermafaithRoutinesState extends State<DermafaithRoutines>{
                     });
                   }
                 ),
+                SizedBox(height: 10.0),
+                DermafaithSchedule(
+                  events: _events, 
+                  selectedDay: _selectedDay, 
+                  onDaySelected: (day){
+                    setState(() {
+                      _selectedDay = day;
+                      _focusedMonth = DateTime(day.year, day.month, 1);
+                    });
+                  }
+                )
               ],
             ),
           )
