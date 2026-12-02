@@ -19,6 +19,7 @@ export 'package:dermafaith_app/widgets/dermafaith_card_image.dart';
 export 'package:dermafaith_app/widgets/dermafaith_card_menu.dart';
 export 'package:dermafaith_app/widgets/dermafaith_text_card.dart';
 export 'package:dermafaith_app/widgets/navigation_bar.dart';
-export 'package:dermafaith_app/widgets/add_routine_pop_up.dart';
+export 'package:dermafaith_app/widgets/add_routine_btton.dart';
 export 'package:dermafaith_app/widgets/schedule_list_view.dart';
 export 'package:dermafaith_app/widgets/routine_gridview.dart';
+export 'package:dermafaith_app/widgets/add_routine_sheet.dart';

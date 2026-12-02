@@ -67,7 +67,7 @@ class DermafaithGridviewCalendar extends StatelessWidget{
           padding: const EdgeInsets.symmetric(horizontal: 15.0, vertical: 15.0),
           decoration: BoxDecoration(
             color: DermafaithColorsApp.color2,
-            borderRadius: BorderRadius.circular(15.0),
+            borderRadius: BorderRadius.circular(30.0),
           ),
           child: Row(
             children: weekLabels
@@ -113,7 +113,8 @@ class DermafaithGridviewCalendar extends StatelessWidget{
                   color: isSelected ? DermafaithColorsApp.color2 : Colors.transparent,
                   borderRadius: BorderRadius.circular(15.0),
                   border: Border.all(
-                    color: isToday ? DermafaithColorsApp.color2 : DermafaithColorsApp.color2
+                    color: isToday ? DermafaithColorsApp.color2 : DermafaithColorsApp.color2,
+                    width: 2.5
                   )
                 ),
                 child: Column(
