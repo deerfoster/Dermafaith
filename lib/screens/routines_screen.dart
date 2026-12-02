@@ -1,4 +1,5 @@
 import 'package:dermafaith_app/exports/app_exports.dart';
+import 'package:firebase_database/firebase_database.dart';
 
 class DermafaithRoutines extends StatefulWidget {
   final String? titulo;
@@ -22,6 +23,71 @@ class _DermafaithRoutinesState extends State<DermafaithRoutines>{
     ]
   };
 
+  @override
+  void initState() {
+    super.initState();
+    _loadRoutines();
+  }
+
+  Future<void> _loadRoutines() async {
+    final snapshot = await FirebaseDatabase.instance.ref('routines').get();
+
+    final rebuilt = <DateTime, List<dynamic>>{};
+
+    if (snapshot.value is Map) {
+      final root = snapshot.value as Map;
+      root.forEach((dayKey, dayValue) {
+        final normalizedDay = _parseDateKey(dayKey.toString());
+        if (normalizedDay == null) return;
+
+        final routines = <dynamic>[];
+        if (dayValue is Map) {
+          dayValue.forEach((_, routine) {
+            if (routine is Map) {
+              routines.add(Map<String, dynamic>.from(routine));
+            }
+          });
+        } else if (dayValue is List) {
+          for (final routine in dayValue) {
+            if (routine is Map) {
+              routines.add(Map<String, dynamic>.from(routine));
+            }
+          }
+        }
+
+        if (routines.isNotEmpty) {
+          rebuilt[normalizedDay] = routines;
+        }
+      });
+    }
+
+    if (!mounted) return;
+
+    setState(() {
+      _events.clear();
+      _events.addAll(rebuilt);
+    });
+  }
+
+  DateTime? _parseDateKey(String key) {
+    final parts = key.split('-');
+    if (parts.length != 3) return null;
+
+    final year = int.tryParse(parts[0]);
+    final month = int.tryParse(parts[1]);
+    final day = int.tryParse(parts[2]);
+    if (year == null || month == null || day == null) return null;
+
+    return DateTime(year, month, day);
+  }
+
+  String _dateKey(DateTime day) {
+    final year = day.year.toString().padLeft(4, '0');
+    final month = day.month.toString().padLeft(2, '0');
+    final dayOfMonth = day.day.toString().padLeft(2, '0');
+    return '$year-$month-$dayOfMonth';
+  }
+
   Future<void> _openAddSchedule() async {
     final newSchedule = await showModalBottomSheet(
       context: context, 
@@ -42,6 +108,11 @@ class _DermafaithRoutinesState extends State<DermafaithRoutines>{
       _events.putIfAbsent(normalizedDay, () => []);
       _events[normalizedDay]!.add(newSchedule);
     });
+
+    await FirebaseDatabase.instance
+        .ref('routines/${_dateKey(normalizedDay)}')
+        .push()
+        .set(newSchedule);
   }
 
   @override
