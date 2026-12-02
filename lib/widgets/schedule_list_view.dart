@@ -17,32 +17,40 @@ class DermafaithSchedule extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheduledEntries = events.entries
-    .where((entry) => entry.value.isNotEmpty)
-    .toList()
-    ..sort((a, b) => a.key.compareTo(b.key));
+    final sortedDays = events.keys.toList()..sort((a, b) => a.compareTo(b));
 
-    if(scheduledEntries.isEmpty){
+    final routineItems = [];
+    for(final day in sortedDays) {
+      final routines = events[day] ?? [];
+      for (final routine in routines) {
+        if (routine is Map){
+          routineItems.add({
+            'day': day,
+            'step': routine['step']?.toString() ?? '',
+            'hour': routine['hour']?.toString() ?? '',
+            'complete': routine['complete'] ?? false
+          });
+        }
+      }
+    }
+    if (routineItems.isEmpty) {
       return const Padding(
         padding: EdgeInsets.symmetric(vertical: 24.0),
         child: Center(
-          child: Text('There`s no routines here yet.'),
+          child: Text("There's no routines avaible yet"),
         ),
       );
     }
     return ListView.builder(
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
-      itemCount: scheduledEntries.length,
+      itemCount: routineItems.length,
       itemBuilder: (context, Index){
-        final day = scheduledEntries[Index].key;
-        final dayRoutines = scheduledEntries[Index].value;
+        final item = routineItems[Index];
+        final day = item['day'] as DateTime;
+        final step = item['step'] as String;
+        final hour = item['hour'] as String;
         final isSelected = _isSameDay(day, selectedDay);
-
-        final stepsSummary = dayRoutines
-        .map((item) => item is Map ? (item['step']?.toString() ?? '') : item.toString())
-        .where((text) => text.isNotEmpty)
-        .join(', ');
 
         return Card(
           color: DermafaithColorsApp.color2,
@@ -55,16 +63,17 @@ class DermafaithSchedule extends StatelessWidget {
             onTap: () => onDaySelected(day),
             title: Padding(
               padding: const EdgeInsets.symmetric(vertical: 5.0),
-              child: Text('${day.day}/${day.month}/${day.year}',
-              style: const TextStyle(color: DermafaithColorsApp.color3, fontWeight: FontWeight.bold),
+              child: Text(
+                step,
+                style: const TextStyle(color: DermafaithColorsApp.color3, fontWeight: FontWeight.bold),
               ),
             ),
             subtitle: Padding(
               padding: const EdgeInsets.symmetric(vertical: 10.0),
-              child: Text(stepsSummary.isNotEmpty ? stepsSummary : '${dayRoutines.length} Routine(s)', style: TextStyle(color: DermafaithColorsApp.color3),
+              child: Text('${day.day}/${day.month}/${day.year}', style: TextStyle(color: DermafaithColorsApp.color3),
               ),
             ),
-            trailing: Text('${dayRoutines.length}', style: TextStyle(color: DermafaithColorsApp.color3, fontSize: 20.0)),
+            trailing: hour.isNotEmpty ? Text(hour, style: TextStyle(color: DermafaithColorsApp.color3, fontSize: 20.0)) : null,
           ),
         );
       }

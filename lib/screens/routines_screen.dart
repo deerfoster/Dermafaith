@@ -22,6 +22,28 @@ class _DermafaithRoutinesState extends State<DermafaithRoutines>{
     ]
   };
 
+  Future<void> _openAddSchedule() async {
+    final newSchedule = await showModalBottomSheet(
+      context: context, 
+      isScrollControlled: true,
+      backgroundColor: DermafaithColorsApp.color4,
+      builder: (_) => DermafaithAddSheet(selectedDay: _selectedDay)
+    );
+
+    if (newSchedule == null) return;
+
+    final normalizedDay = DateTime(
+      _selectedDay.year,
+      _selectedDay.month,
+      _selectedDay.day
+    );
+
+    setState(() {
+      _events.putIfAbsent(normalizedDay, () => []);
+      _events[normalizedDay]!.add(newSchedule);
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -64,12 +86,13 @@ class _DermafaithRoutinesState extends State<DermafaithRoutines>{
                       _focusedMonth = DateTime(day.year, day.month, 1);
                     });
                   }
-                )
+                ),
               ],
             ),
           )
         ),
       ),
+      floatingActionButton: DermafaithAddRoutine(onPressed: _openAddSchedule),
     );
   }
 }
