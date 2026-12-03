@@ -29,7 +29,8 @@ class MyApp extends StatelessWidget {
         // ignore: deprecated_member_use
         return MaterialUiCompatibilityBridge(child: child!);
       },
-      home: const DermafaithNavigationBar(),
+      initialRoute: DermafaithAppRoutes.home,
+      routes: DermafaithAppRoutes.routes,
     );
   }
 }

@@ -1,7 +1,8 @@
 import 'package:dermafaith_app/exports/app_exports.dart';
 
 class ProfileScreen extends StatefulWidget {
-  const ProfileScreen({super.key});
+  final ValueChanged<int>? onSelectTab;
+  const ProfileScreen({super.key, this.onSelectTab});
 
   @override
   State<ProfileScreen> createState() => _ProfileScreenState();
@@ -85,7 +86,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: DermafaithColorsApp.color3,
-      appBar: DermafaithAppBar(),
+      appBar: DermafaithAppBar(onSelectTab: widget.onSelectTab),
       body: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.all(20.0),

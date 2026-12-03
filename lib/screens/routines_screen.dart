@@ -3,10 +3,12 @@ import 'package:firebase_database/firebase_database.dart';
 
 class DermafaithRoutines extends StatefulWidget {
   final String? titulo;
+  final ValueChanged<int>? onSelectTab;
 
   const DermafaithRoutines({
     super.key,
     this.titulo,
+    this.onSelectTab,
   });
 
   @override
@@ -119,7 +121,7 @@ class _DermafaithRoutinesState extends State<DermafaithRoutines>{
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: DermafaithColorsApp.color3,
-      appBar: DermafaithAppBar(),
+      appBar: DermafaithAppBar(onSelectTab: widget.onSelectTab),
       body: SingleChildScrollView(
         child: SafeArea(
           child: Padding(

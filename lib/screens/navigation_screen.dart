@@ -11,26 +11,28 @@ class DermafaithNavigationBar extends StatefulWidget {
 class _DermafaithNavigationBarState extends State<DermafaithNavigationBar> {
   int _selectedIndex = 0;
 
-  final List<Widget> _pages = [
-    const DermafaithHome(),
-    const FavoritesScreen(),
-    const DermafaithRoutines(),
-    const ProfileScreen(),
-  ];
+  void _selectTab(int index) {
+    setState(() {
+      _selectedIndex = index;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
+    final List<Widget> pages = <Widget>[
+      DermafaithHome(onSelectTab: _selectTab),
+      FavoritesScreen(onSelectTab: _selectTab),
+      DermafaithRoutines(onSelectTab: _selectTab),
+      ProfileScreen(onSelectTab: _selectTab),
+    ];
+
     return Scaffold(
       backgroundColor: DermafaithColorsApp.dashboardColor,
       extendBody: true,
-      body: IndexedStack(index: _selectedIndex, children: _pages),
+      body: IndexedStack(index: _selectedIndex, children: pages),
       bottomNavigationBar: DermafaithBttnNav(
         selectedIndex: _selectedIndex,
-        onItemSelected: (index) {
-          setState(() {
-            _selectedIndex = index;
-          });
-        },
+        onItemSelected: _selectTab,
       ),
     );
   }

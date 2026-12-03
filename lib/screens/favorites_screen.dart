@@ -1,7 +1,8 @@
 import 'package:dermafaith_app/exports/app_exports.dart';
 
 class FavoritesScreen extends StatefulWidget {
-  const FavoritesScreen({super.key});
+  final ValueChanged<int>? onSelectTab;
+  const FavoritesScreen({super.key, this.onSelectTab});
 
   @override
   State<FavoritesScreen> createState() => _FavoritesScreenState();
@@ -83,7 +84,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: DermafaithColorsApp.color3,
-      appBar: DermafaithAppBar(),
+      appBar: DermafaithAppBar(onSelectTab: widget.onSelectTab),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Column(

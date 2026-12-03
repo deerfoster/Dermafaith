@@ -1,7 +1,8 @@
 import 'package:dermafaith_app/exports/app_exports.dart';
 
 class DermafaithAppBar extends StatelessWidget implements PreferredSizeWidget{
-  const DermafaithAppBar({super.key});
+  final ValueChanged<int>? onSelectTab;
+  const DermafaithAppBar({super.key, this.onSelectTab});
 
   @override
   Widget build(BuildContext context){
@@ -18,16 +19,7 @@ class DermafaithAppBar extends StatelessWidget implements PreferredSizeWidget{
           alignment: Alignment.centerLeft,
           child: Padding(
             padding: const EdgeInsets.only(left: 20.0),
-            child: Builder(
-              builder: (BuildContext context) {
-                return IconButton( 
-                  padding: EdgeInsets.zero,
-                  icon: AwesomeIconsLinear(icon: AwesomeIcons.essentialMenuLinear, size: 30, strokeColor: DermafaithColorsApp.color5),
-                  onPressed: (){Scaffold.of(context).openDrawer();},
-                  tooltip: MaterialLocalizations.of(context).openAppDrawerTooltip,
-                );
-              }
-            ),
+            child: DermafaithMenuBttn(onSelectTab: onSelectTab),
           ),
         ),
         title: Image.asset('assets/images/DermafaithTitle.png', width: 130.0, height: 90.0),

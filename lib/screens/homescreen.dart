@@ -1,13 +1,15 @@
 import 'package:dermafaith_app/exports/app_exports.dart';
 
 class DermafaithHome extends StatelessWidget {
-  const DermafaithHome({super.key});
+  final ValueChanged<int>? onSelectTab;
+
+  const DermafaithHome({super.key, this.onSelectTab});
 
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
-        DermafaithAppBar(),
+        DermafaithAppBar(onSelectTab: onSelectTab),
         Expanded(
           child: SingleChildScrollView(
                   padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 20.0),
@@ -22,6 +24,9 @@ class DermafaithHome extends StatelessWidget {
                         dermaTitle: 'Here you can start your journey into a brand new Skincare experience.',
                         dermaBtton: 'Start Routine',
                         dermaImage: 'assets/images/stockImage_01.png',
+                        onTap: () {
+                          onSelectTab?.call(2);
+                        },
                       ),
                       const SizedBox(height: 30.0),
                       Row(
@@ -33,7 +38,9 @@ class DermafaithHome extends StatelessWidget {
                               size: 30.0,
                               ),
                             dermaLabel: 'My Information',
-                            onTap: (){}
+                            onTap: (){
+                              onSelectTab?.call(3);
+                            }
                             ),
                             DermafaithBtton(
                             dermaIcon: AwesomeIconsLinear(
@@ -42,7 +49,9 @@ class DermafaithHome extends StatelessWidget {
                               size: 30.0,
                               ),
                             dermaLabel: 'My Favorites',
-                            onTap: (){}
+                            onTap: (){
+                              onSelectTab?.call(1);
+                            }
                             ),
                             DermafaithBtton(
                             dermaIcon: AwesomeIconsLinear(
@@ -51,7 +60,9 @@ class DermafaithHome extends StatelessWidget {
                               size: 30.0,
                               ),
                             dermaLabel: 'My Routines',
-                            onTap: (){}
+                            onTap: (){
+                              onSelectTab?.call(2);
+                            }
                             ),
                         ],
                       ),
@@ -65,7 +76,9 @@ class DermafaithHome extends StatelessWidget {
                         dermaLabel: 'Favorite Products',
                         dermaText: 'Do you have any products in mind? Here you can save all of them, try it.',
                         dermaBtton: 'Select favorites',
-                        onTap: (){},
+                        onTap: () {
+                          onSelectTab?.call(1);
+                        },
                       ),
                       const SizedBox(height: 80.0),
                     ],
