@@ -1,4 +1,5 @@
 import 'package:dermafaith_app/exports/app_exports.dart';
+import 'package:firebase_database/firebase_database.dart';
 
 class ProfileScreen extends StatefulWidget {
   final ValueChanged<int>? onSelectTab;
@@ -16,6 +17,40 @@ class _ProfileScreenState extends State<ProfileScreen> {
   final TextEditingController _nombreControl = TextEditingController();
   final TextEditingController _edadControl = TextEditingController();
   final TextEditingController _notaControl = TextEditingController();
+
+  final DatabaseReference _profileRef = FirebaseDatabase.instance.ref(
+    'profile',
+  );
+
+  @override
+  void initState() {
+    super.initState();
+    _loadProfile();
+  }
+
+  Future<void> _loadProfile() async {
+    try {
+      final snapshot = await _profileRef.get();
+      if (!mounted) return;
+
+      if (snapshot.value is Map) {
+        final data = Map<dynamic, dynamic>.from(snapshot.value as Map);
+        setState(() {
+          nombreUsuario = data['nombre']?.toString().trim().isNotEmpty == true
+              ? data['nombre'].toString()
+              : nombreUsuario;
+          edadUsuario = data['edad']?.toString().trim().isNotEmpty == true
+              ? data['edad'].toString()
+              : edadUsuario;
+          notaPerfil = data['notaPerfil']?.toString().trim().isNotEmpty == true
+              ? data['notaPerfil'].toString()
+              : notaPerfil;
+        });
+      }
+    } catch (_) {
+      // Mantiene los valores locales si ocurre un error de red o permisos
+    }
+  }
 
   @override
   void dispose() {
@@ -61,20 +96,43 @@ class _ProfileScreenState extends State<ProfileScreen> {
               child: const Text('Cancelar'),
             ),
             ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: DermafaithColorsApp.color4,
+                foregroundColor: DermafaithColorsApp.color5,
+              ),
               onPressed: () {
                 final nuevoNombre = _nombreControl.text.trim();
                 final nuevaEdad = _edadControl.text.trim();
                 final nuevaNota = _notaControl.text.trim();
 
+                final nombreFinal = nuevoNombre.isNotEmpty
+                    ? nuevoNombre
+                    : nombreUsuario;
+                final edadFinal = nuevaEdad.isNotEmpty
+                    ? nuevaEdad
+                    : edadUsuario;
+                final notaFinal = nuevaNota.isNotEmpty ? nuevaNota : notaPerfil;
+
+                final data = {
+                  'nombre': nombreFinal,
+                  'edad': edadFinal,
+                  'notaPerfil': notaFinal,
+                };
+
                 setState(() {
-                  if (nuevoNombre.isNotEmpty) nombreUsuario = nuevoNombre;
-                  if (nuevaEdad.isNotEmpty) edadUsuario = nuevaEdad;
-                  if (nuevaNota.isNotEmpty) notaPerfil = nuevaNota;
+                  nombreUsuario = nombreFinal;
+                  edadUsuario = edadFinal;
+                  notaPerfil = notaFinal;
                 });
 
                 Navigator.pop(dialogContext);
+
+                _profileRef.set(data);
               },
-              child: const Text('Guardar'),
+              child: const Text(
+                'Guardar',
+                style: TextStyle(color: DermafaithColorsApp.color5),
+              ),
             ),
           ],
         );
@@ -104,9 +162,19 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ),
                   ),
                   ElevatedButton.icon(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: DermafaithColorsApp.color4,
+                      foregroundColor: DermafaithColorsApp.color5,
+                    ),
                     onPressed: _editarPerfil,
-                    icon: const Icon(Icons.edit),
-                    label: const Text('Edit'),
+                    icon: const Icon(
+                      Icons.edit,
+                      color: DermafaithColorsApp.color5,
+                    ),
+                    label: const Text(
+                      'Edit',
+                      style: TextStyle(color: DermafaithColorsApp.color5),
+                    ),
                   ),
                 ],
               ),
