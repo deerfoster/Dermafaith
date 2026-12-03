@@ -1,17 +1,72 @@
-# dermafaith_app
 
-A new Flutter project.
+# Dermafaith
 
-## Getting Started
+Dermafaith es una app móvil/web que te permite organizar tu rutina diaria de skincare, recibir recordatorios y guardar tus productos favoritos.
 
-This project is a starting point for a Flutter application.
 
-A few resources to get you started if this is your first Flutter project:
+## Tecnologías
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+### Lenguajes y Frameworks
+* **Flutter:** v3.47.7 (Framework)
+* **Dart:** v3.13.4 (programming language)
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+### Entorno de Desarrollo
+* **IDE:** Visual Studio Code v1.143.1 (con extensiones oficiales de flutter & dart)
+
+
+
+## Instalación
+
+Escribir en el IDE terminal:
+
+```bash
+git clone https://github.com/deerfoster/Dermafaith.git
+```
+Buscar el proyecto en la terminal
+
+```bash
+cd dermafaith_app
+```
+Installing dependencies:
+
+```bash
+flutter pub get
+```
+
+Ejecutar la app:
+
+```bash
+flutter run
+```
+## Usos
+
+Para poder usar la app en un dispositivo android de manera cómoda se construye la apk mediante el siguiente comando en la terminal del IDE:
+
+```bash
+flutter build apk --release
+```
+
+Se puede buscar en la ruta de cualquier explorador de archivos como:
+
+`build/app/outputs/flutter-apk/app-release.apk`
+
+Igualmente se puede descargar la apk por medio de este repositorio en la sección de 'Releases' o 'Lanzamientos'.
+## APIs utilizadas & lógica
+
+Esta aplicación no tiene backend propio ni realiza peticiones HTTP directas.
+Las únicas APIs externas que utiliza son de **Google Firebase** (proyecto `dermafaith`):
+
+- **Firebase Core** (`firebase_core`) — inicialización de la aplicación (`Firebase.initializeApp`).
+- **Firebase Realtime Database** (`firebase_database`) — lectura y escritura del nodo `routines`:
+  - Lectura: `FirebaseDatabase.instance.ref('routines').get()`
+  - Escritura: `FirebaseDatabase.instance.ref('routines/<YYYY-MM-DD>').push().set(...)`
+
+## Autores
+
+- [@DeerFoster](https://www.github.com/DeerFoster) Developer/tester
+- [@Cvillalbaeng](https://github.com/cvillalbaeng) Depelover/tester
+
+
+## License
+
+Cualquier persona puede probar y usar la app como desee. Fue desarrollada y diseñada para propósitos académicos.
