@@ -1,7 +1,7 @@
 
 # Dermafaith
 
-Dermafaith es una app móvil/web que te permite organizar tu rutina diaria de skincare, recibir recordatorios y guardar tus productos favoritos.
+Dermafaith es una app móvil/web que te permite organizar tu rutina diaria de skincare y guardar tus productos favoritos.
 
 
 ## Tecnologías
