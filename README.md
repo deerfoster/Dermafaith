@@ -63,8 +63,9 @@ Las únicas APIs externas que utiliza son de **Google Firebase** (proyecto `derm
 
 ## Autores
 
-- [@DeerFoster](https://www.github.com/DeerFoster) Developer/tester
-- [@Cvillalbaeng](https://github.com/cvillalbaeng) Depelover/tester
+- [@Cvillalbaeng] [Christian Villalba] (https://github.com/cvillalbaeng) Depelover/tester
+- [@DeerFoster] [Xariadna Perez] (https://www.github.com/DeerFoster) Developer/tester
+
 
 
 ## License
