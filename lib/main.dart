@@ -6,9 +6,15 @@ void main() async {
   // localize app texts/dates.
   // (Supported `intl` locales require `initializeDateFormatting` for them.)
   await initializeDateFormatting('en', null); // <- change app language here
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
+  try {
+    await Firebase.initializeApp(
+      options: DefaultFirebaseOptions.currentPlatform,
+    );
+  } on FirebaseException catch (e) {
+    if (e.code != 'duplicate-app') {
+      rethrow;
+    }
+  }
   runApp(const MyApp());
 }
 
@@ -17,14 +23,11 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-        return MaterialApp(
+    return MaterialApp(
       title: 'Dermafaith',
-      debugShowCheckedModeBanner: false, 
-      
-      theme: ThemeData(
-        useMaterial3: true,
-        fontFamily: 'Amarna.ttf'
-      ),
+      debugShowCheckedModeBanner: false,
+
+      theme: ThemeData(useMaterial3: true, fontFamily: 'Amarna.ttf'),
       builder: (BuildContext context, Widget? child) {
         // ignore: deprecated_member_use
         return MaterialUiCompatibilityBridge(child: child!);

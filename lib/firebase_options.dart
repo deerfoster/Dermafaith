@@ -54,6 +54,7 @@ class DefaultFirebaseOptions {
     appId: '1:458324395200:web:20f78a86284084c894d925',
     messagingSenderId: '458324395200',
     projectId: 'dermafaith',
+    databaseURL: 'https://dermafaith-default-rtdb.firebaseio.com',
     authDomain: 'dermafaith.firebaseapp.com',
     storageBucket: 'dermafaith.firebasestorage.app',
     measurementId: 'G-7CM1XC25HG',
@@ -64,6 +65,7 @@ class DefaultFirebaseOptions {
     appId: '1:458324395200:android:bb935da76b0df27494d925',
     messagingSenderId: '458324395200',
     projectId: 'dermafaith',
+    databaseURL: 'https://dermafaith-default-rtdb.firebaseio.com',
     storageBucket: 'dermafaith.firebasestorage.app',
   );
 }
