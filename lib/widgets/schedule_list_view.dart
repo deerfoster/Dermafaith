@@ -12,23 +12,23 @@ class DermafaithSchedule extends StatelessWidget {
     required this.onDaySelected,
   });
 
-  bool _isSameDay(DateTime a, DateTime b) => 
-  a.year == b.year && a.month == b.month && a.day == b.day;
+  bool _isSameDay(DateTime a, DateTime b) =>
+      a.year == b.year && a.month == b.month && a.day == b.day;
 
   @override
   Widget build(BuildContext context) {
     final sortedDays = events.keys.toList()..sort((a, b) => a.compareTo(b));
 
     final routineItems = [];
-    for(final day in sortedDays) {
+    for (final day in sortedDays) {
       final routines = events[day] ?? [];
       for (final routine in routines) {
-        if (routine is Map){
+        if (routine is Map) {
           routineItems.add({
             'day': day,
             'step': routine['step']?.toString() ?? '',
             'hour': routine['hour']?.toString() ?? '',
-            'complete': routine['complete'] ?? false
+            'complete': routine['complete'] ?? false,
           });
         }
       }
@@ -36,17 +36,15 @@ class DermafaithSchedule extends StatelessWidget {
     if (routineItems.isEmpty) {
       return const Padding(
         padding: EdgeInsets.symmetric(vertical: 24.0),
-        child: Center(
-          child: Text("There's no routines avaible yet"),
-        ),
+        child: Center(child: Text("There's no routines avaible yet")),
       );
     }
     return ListView.builder(
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
       itemCount: routineItems.length,
-      itemBuilder: (context, Index){
-        final item = routineItems[Index];
+      itemBuilder: (context, index) {
+        final item = routineItems[index];
         final day = item['day'] as DateTime;
         final step = item['step'] as String;
         final hour = item['hour'] as String;
@@ -56,7 +54,7 @@ class DermafaithSchedule extends StatelessWidget {
           color: DermafaithColorsApp.color2,
           margin: const EdgeInsets.symmetric(vertical: 10.0),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(15.0)
+            borderRadius: BorderRadius.circular(15.0),
           ),
           child: ListTile(
             enabled: false,
@@ -66,18 +64,31 @@ class DermafaithSchedule extends StatelessWidget {
               padding: const EdgeInsets.symmetric(vertical: 5.0),
               child: Text(
                 step,
-                style: const TextStyle(color: DermafaithColorsApp.color3, fontWeight: FontWeight.bold),
+                style: const TextStyle(
+                  color: DermafaithColorsApp.color3,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
             ),
             subtitle: Padding(
               padding: const EdgeInsets.symmetric(vertical: 10.0),
-              child: Text('${day.day}/${day.month}/${day.year}', style: TextStyle(color: DermafaithColorsApp.color3),
+              child: Text(
+                '${day.day}/${day.month}/${day.year}',
+                style: TextStyle(color: DermafaithColorsApp.color3),
               ),
             ),
-            trailing: hour.isNotEmpty ? Text(hour, style: TextStyle(color: DermafaithColorsApp.color3, fontSize: 20.0)) : null,
+            trailing: hour.isNotEmpty
+                ? Text(
+                    hour,
+                    style: TextStyle(
+                      color: DermafaithColorsApp.color3,
+                      fontSize: 20.0,
+                    ),
+                  )
+                : null,
           ),
         );
-      }
+      },
     );
   }
 }
